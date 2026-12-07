@@ -1,0 +1,2 @@
+[console_scripts]
+apexsearch = apexsearch.__main__:main

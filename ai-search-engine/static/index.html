@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexSearch — Local+Frontier AI Deep Search</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Telemetry Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>ApexSearch</h1>
+        <span class="badge">Hybrid GPU + Frontier AI</span>
+      </div>
+      <div class="hw-strip" id="hwStrip">
+        <span class="hw-pill">CPU: <strong id="hwCpu">--%</strong></span>
+        <span class="hw-pill">RAM: <strong id="hwRam">-- GB</strong></span>
+        <span class="hw-pill">GPU: <strong id="hwGpu">Detecting...</strong></span>
+        <span class="hw-pill">LLM: <strong id="hwLlm">--</strong></span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Main Search & Answer Workspace -->
+      <section class="search-column">
+        <form id="searchForm" class="search-box">
+          <textarea
+            id="queryInput"
+            rows="2"
+            placeholder="Ask anything deeply technical, research-heavy, or about your local docs..."
+            required
+          ></textarea>
+          <div class="controls-row">
+            <div class="select-group">
+              <label>
+                Depth
+                <select id="modeSelect">
+                  <option value="deep" selected>Deep Research (Max Resources)</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="fast">Fast</option>
+                </select>
+              </label>
+              <label>
+                Scope
+                <select id="scopeSelect">
+                  <option value="hybrid" selected>Web + Local Docs</option>
+                  <option value="web">Web Only</option>
+                  <option value="local">Local Docs Only</option>
+                </select>
+              </label>
+              <label>
+                Model Provider
+                <select id="providerSelect">
+                  <option value="">Auto (Best Available)</option>
+                  <option value="gemini">Google Gemini</option>
+                  <option value="anthropic">Anthropic Claude</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="ollama">Local Ollama</option>
+                  <option value="extractive">Local Extractive (No LLM)</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" id="searchBtn" class="btn-primary">Search</button>
+          </div>
+        </form>
+
+        <!-- Pipeline Live Progress -->
+        <div id="pipelineBox" class="card hidden">
+          <div class="card-header">
+            <span class="pulse-dot" id="pipelinePulse"></span>
+            <strong id="statusText">Initializing...</strong>
+          </div>
+          <div id="subqueriesWrap" class="chips-wrap"></div>
+          <div id="metricsLine" class="metrics-line"></div>
+        </div>
+
+        <!-- Streaming Answer -->
+        <article id="answerCard" class="card hidden">
+          <div class="card-header">
+            <h2>Synthesized Answer</h2>
+          </div>
+          <div id="answerBody" class="markdown-body"></div>
+          <div id="followupsWrap" class="followups-wrap"></div>
+        </article>
+      </section>
+
+      <!-- Right Sidebar: Citations & Local Knowledge Base -->
+      <aside class="side-column">
+        <div class="card">
+          <div class="card-header">
+            <h3>Sources &amp; Citations</h3>
+            <span class="count-pill" id="sourceCount">0</span>
+          </div>
+          <div id="sourcesList" class="sources-list">
+            <p class="muted">Run a search to inspect GPU-reranked web and local citations.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Local Knowledge Base</h3>
+            <span class="count-pill" id="kbCount">0 docs</span>
+          </div>
+          <p class="muted small" id="kbMeta">Scanning local index...</p>
+          <div class="kb-actions">
+            <label class="btn-secondary upload-label">
+              Upload File
+              <input type="file" id="kbFileInput" hidden />
+            </label>
+            <button type="button" id="reindexBtn" class="btn-secondary">Re-index Docs</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
